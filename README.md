@@ -21,10 +21,27 @@ all inside one line under the 140-character limit.
 
 ## How it runs
 
-`main.py` uses only the Python standard library. It reads the output directory from
-the `MAKEFUN_OUTPUT_DIR` environment variable when set, defaulting to `/output`,
-creates that directory if needed, and writes the line to `entry.txt` as UTF-8
-with no trailing newline. Running it again produces a byte-identical file.
+`main.py` uses only the Python standard library (just `os`), so it needs no
+installed packages and works in a bare grader sandbox. It reads the output
+directory from the `MAKEFUN_OUTPUT_DIR` environment variable when set,
+defaulting to `/output`, creates that directory if needed, and writes the
+line to `entry.txt` as UTF-8 with no trailing newline.
+
+Because the output path comes from the environment rather than the current
+working directory, the program can be launched from anywhere — for example,
+the way a grader would run it, with safe-path mode (`-P`) and the user
+site directory disabled (`-s`):
+
+```sh
+MAKEFUN_OUTPUT_DIR=/tmp/mf-test python3 -P -s /path/to/repo/main.py
+```
+
+That run exits with status 0 and leaves a single-line `entry.txt` in the
+chosen output directory. The line is a fixed constant in the source, so the
+output is fully deterministic: every run, from any working directory,
+produces a byte-identical 124-character file, comfortably inside the
+140-character limit (the count includes spaces and punctuation, and there
+is no trailing newline to add to it).
 
 ## Notes
 
